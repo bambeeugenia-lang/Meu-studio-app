@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Aplicativo de Estúdio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: #1e1e1e;
+      padding: 16px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-bottom: 1px solid #2c2c2c;
+    }
+    main {
+      flex: 1;
+      padding: 20px;
+      max-width: 700px;
+      width: 100%;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    .card {
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #2c2c2c;
+    }
+    input, textarea, button {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #3a3a3a;
+      font-size: 1rem;
+    }
+    input, textarea {
+      background-color: #121212;
+      color: #ffffff;
+    }
+    button {
+      background-color: #2ea043;
+      color: #ffffff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #238636;
+    }
+    .nota-item {
+      background-color: #252525;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>Meu Aplicativo de Estúdio</header>
+  <main>
+    <div class="card">
+      <h3>Nova anotação de estudo</h3>
+      <input id="tema" type="text" placeholder="Ex.: Eletricidade, Inglês..." />
+      <textarea id="anotacao" rows="3" placeholder="Escreve aqui o que aprendeste hoje..."></textarea>
+      <button onclick="guardarNota()">Guardar nota</button>
+    </div>
+
+    <div class="card">
+      <h3>As minhas anotações</h3>
+      <div id="lista-notas"></div>
+    </div>
+  </main>
+
+  <script>
+    function guardarNota() {
+      const tema = document.getElementById("tema").value.trim();
+      const anotacao = document.getElementById("anotacao").value.trim();
+      if (!tema && !anotacao) return;
+
+      const lista = document.getElementById("lista-notas");
+      const item = document.createElement("div");
+      item.className = "nota-item";
+      item.innerHTML = "<strong>" + (tema || "Sem tema") + "</strong><p>" + anotacao + "</p>";
+      lista.prepend(item);
+
+      document.getElementById("tema").value = "";
+      document.getElementById("anotacao").value = "";
+    }
+  </script>
+</body>
+      </html>
+  
